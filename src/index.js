@@ -8,6 +8,10 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
+// TODO: the frontend is hosted free on GitHub Pages, not on supercreek.moe
+// (the domain isn't owned). Add "https://kraleon3558.github.io" here (the
+// Origin header is scheme + host only, no /supercreek.moe path), drop the
+// two supercreek.moe entries, then redeploy. Until then the live site gets 403.
 const ALLOWED_ORIGINS = [
 	"https://www.supercreek.moe",
 	"https://supercreek.moe",
@@ -41,8 +45,8 @@ export default {
 
 		// Routing
 		const url = new URL(request.url);
-		if (url.pathname === "/api/v1/mun" && request.method === "POST") {
-			return handleMun(request, env, cors);
+		if (url.pathname === "/api/v1/coddle" && request.method === "POST") {
+			return handleCoddle(request, env, cors);
 		}
 
 		return new Response("Not Found", { status: 404, headers: cors });
@@ -76,7 +80,7 @@ function buildCorsHeaders(origin) {
 	};
 }
 
-async function handleMun(request, env, cors) {
+async function handleCoddle(request, env, cors) {
 	// --- Parse & validate input --------------------------------------
 	let increment;
 	try {
@@ -84,7 +88,7 @@ async function handleMun(request, env, cors) {
 		// text/plain). request.json() ignores the header and just parses
 		// the body, so this works — and conveniently avoids a preflight.
 		const body = await request.json();
-		const raw = Number(body?.muns);
+		const raw = Number(body?.coddles);
 
 		if (!Number.isFinite(raw) || raw < 0) {
 			increment = 0;
@@ -105,7 +109,7 @@ async function handleMun(request, env, cors) {
 			// separate SELECT (avoids a read-modify-write race).
 			const row = await env.DB
 				.prepare(
-					`INSERT INTO counters (name, value) VALUES ('muns', ?1)
+					`INSERT INTO counters (name, value) VALUES ('coddles', ?1)
            ON CONFLICT(name) DO UPDATE SET value = value + ?1
            RETURNING value`
 				)
@@ -116,12 +120,12 @@ async function handleMun(request, env, cors) {
 			// The frontend polls every 3s even with zero clicks. Taking a
 			// read-only path here keeps us under D1's free write quota.
 			const row = await env.DB
-				.prepare(`SELECT value FROM counters WHERE name = 'muns'`)
+				.prepare(`SELECT value FROM counters WHERE name = 'coddles'`)
 				.first();
 			total = row?.value ?? 0;
 		}
 
-		return json({ muns: total }, 200, cors);
+		return json({ coddles: total }, 200, cors);
 	} catch (err) {
 		console.error("D1 error:", err);
 		return json({ error: "Internal server error" }, 500, cors);

@@ -3,4 +3,4 @@ CREATE TABLE IF NOT EXISTS counters (
   value INTEGER NOT NULL DEFAULT 0
 );
 
-INSERT OR IGNORE INTO counters (name, value) VALUES ('muns', 0);
+INSERT OR IGNORE INTO counters (name, value) VALUES ('coddles', 0);
