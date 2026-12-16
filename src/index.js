@@ -8,13 +8,12 @@
  * Learn more at https://developers.cloudflare.com/workers/
  */
 
-// TODO: the frontend is hosted free on GitHub Pages, not on supercreek.moe
-// (the domain isn't owned). Add "https://kraleon3558.github.io" here (the
-// Origin header is scheme + host only, no /supercreek.moe path), drop the
-// two supercreek.moe entries, then redeploy. Until then the live site gets 403.
+// The frontend is hosted free on GitHub Pages at
+// https://kraleon3558.github.io/supercreek.moe/ (the supercreek.moe domain
+// isn't owned). Browsers send only scheme + host as the Origin, without the
+// /supercreek.moe path. If the GitHub username changes, update this.
 const ALLOWED_ORIGINS = [
-	"https://www.supercreek.moe",
-	"https://supercreek.moe",
+	"https://kraleon3558.github.io",
 ];
 
 // Matches localhost with any port
