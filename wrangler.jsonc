@@ -9,7 +9,7 @@
 	"d1_databases": [
 		{
 			"binding": "DB",
-			"database_name": "servercreek-db",
+			"database_name": "dbcreek",
 			"database_id": "41b02f5b-b239-49ac-960c-6d683b2580d6"
 		}
 	],
